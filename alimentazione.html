@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Evolve, registra i pasti e le calorie del giorno" />
+    <meta name="author" content="Lorenzo" />
+    <title>Alimentazione - Evolve</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <aside class="barra-laterale">
+        <p class="logo">Evolve</p>
+        <nav class="menu">
+          <a href="index.html">Dashboard</a>
+          <a href="allenamento.html">Allenamento</a>
+          <a href="alimentazione.html" class="attivo">Alimentazione</a>
+          <a href="profilo.html">Profilo</a>
+        </nav>
+        <button class="pulsante-esci" id="pulsante-esci">Esci</button>
+      </aside>
+
+      <main class="contenuto">
+        <header>
+          <h1>Alimentazione</h1>
+          <p class="testo-secondario" id="totale-calorie">Totale di oggi: 0 kcal su 2400</p>
+        </header>
+
+        <div class="barra">
+          <div class="barra-piena" id="barra-calorie"></div>
+        </div>
+
+        <div class="contenitore-card">
+          <!-- form per aggiungere un pasto -->
+          <section class="card">
+            <h2>Nuovo pasto</h2>
+
+            <form id="form-pasto">
+              <div class="campo">
+                <label for="alimento">Alimento</label>
+                <input type="text" id="alimento" placeholder="es. Pasta al pomodoro" />
+                <p class="errore" id="errore-alimento"></p>
+              </div>
+
+              <div class="campo">
+                <label for="calorie">Calorie</label>
+                <input type="number" id="calorie" placeholder="es. 450" />
+                <p class="errore" id="errore-calorie"></p>
+              </div>
+
+              <div class="campo">
+                <label for="momento">Momento</label>
+                <select id="momento">
+                  <option value="Colazione">Colazione</option>
+                  <option value="Pranzo">Pranzo</option>
+                  <option value="Cena">Cena</option>
+                  <option value="Spuntino">Spuntino</option>
+                </select>
+              </div>
+
+              <button type="submit" class="pulsante">Aggiungi</button>
+            </form>
+          </section>
+
+          <!-- lista dei pasti con il filtro -->
+          <section class="card">
+            <h2>Pasti di oggi</h2>
+
+            <div class="campo">
+              <label for="filtro">Mostra</label>
+              <select id="filtro">
+                <option value="Tutti">Tutti</option>
+                <option value="Colazione">Colazione</option>
+                <option value="Pranzo">Pranzo</option>
+                <option value="Cena">Cena</option>
+                <option value="Spuntino">Spuntino</option>
+              </select>
+            </div>
+
+            <p class="testo-secondario" id="nessun-pasto">Nessun pasto registrato</p>
+            <ul id="lista-pasti"></ul>
+          </section>
+        </div>
+
+        <footer class="testo-secondario">2026 Evolve, progetto d'esame</footer>
+      </main>
+    </div>
+  </body>
+</html>

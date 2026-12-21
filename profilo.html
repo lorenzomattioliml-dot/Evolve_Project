@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Evolve, i tuoi dati e i tuoi obiettivi" />
+    <meta name="author" content="Lorenzo" />
+    <title>Profilo - Evolve</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <aside class="barra-laterale">
+        <p class="logo">Evolve</p>
+        <nav class="menu">
+          <a href="index.html">Dashboard</a>
+          <a href="allenamento.html">Allenamento</a>
+          <a href="alimentazione.html">Alimentazione</a>
+          <a href="profilo.html" class="attivo">Profilo</a>
+        </nav>
+        <button class="pulsante-esci" id="pulsante-esci">Esci</button>
+      </aside>
+
+      <main class="contenuto">
+        <header>
+          <h1>Profilo</h1>
+          <p class="testo-secondario">Modifica i tuoi dati e i tuoi obiettivi</p>
+        </header>
+
+        <div class="contenitore-card">
+          <section class="card">
+            <h2>I tuoi dati</h2>
+
+            <form id="form-profilo">
+              <div class="campo">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" />
+                <p class="errore" id="errore-nome"></p>
+              </div>
+
+              <div class="campo">
+                <label for="email">Email</label>
+                <input type="email" id="email" />
+                <p class="errore" id="errore-email"></p>
+              </div>
+
+              <div class="campo">
+                <label for="obiettivo-calorie">Obiettivo calorie al giorno</label>
+                <input type="number" id="obiettivo-calorie" />
+                <p class="errore" id="errore-calorie"></p>
+              </div>
+
+              <div class="campo">
+                <label for="obiettivo-sedute">Sedute a settimana</label>
+                <input type="number" id="obiettivo-sedute" />
+                <p class="errore" id="errore-sedute"></p>
+              </div>
+
+              <button type="submit" class="pulsante">Salva</button>
+            </form>
+
+            <!-- messaggio di conferma dopo il salvataggio -->
+            <p class="messaggio nascosto" id="messaggio-profilo"></p>
+          </section>
+
+          <section class="card">
+            <h2>Cancella i dati</h2>
+            <p class="testo-secondario">Elimina scheda, pasti e sedute salvati in questo browser.</p>
+            <button class="pulsante-elimina" id="pulsante-cancella">Cancella tutti i dati</button>
+          </section>
+        </div>
+
+        <footer class="testo-secondario">2026 Evolve, progetto d'esame</footer>
+      </main>
+    </div>
+  </body>
+</html>

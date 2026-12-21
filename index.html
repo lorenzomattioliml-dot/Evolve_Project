@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Evolve, riepilogo di allenamento e alimentazione" />
+    <meta name="author" content="Lorenzo" />
+    <title>Dashboard - Evolve</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <!-- la barra laterale con il menu, uguale in tutte le pagine -->
+      <aside class="barra-laterale">
+        <p class="logo">Evolve</p>
+        <nav class="menu">
+          <a href="index.html" class="attivo">Dashboard</a>
+          <a href="allenamento.html">Allenamento</a>
+          <a href="alimentazione.html">Alimentazione</a>
+          <a href="profilo.html">Profilo</a>
+        </nav>
+        <button class="pulsante-esci" id="pulsante-esci">Esci</button>
+      </aside>
+
+      <main class="contenuto">
+        <header>
+          <!-- poi JS aggiunge il nome dell'utente -->
+          <h1 id="saluto">Ciao</h1>
+          <p class="testo-secondario">Ecco il riepilogo di oggi</p>
+        </header>
+
+        <!-- messaggio di conferma, nascosto finché non serve -->
+        <p class="messaggio nascosto" id="messaggio-dashboard"></p>
+
+        <!-- le due card principali -->
+        <section class="contenitore-card">
+          <article class="card">
+            <h2>Allenamento</h2>
+            <p id="testo-sedute">0 su 4 sedute questa settimana</p>
+            <div class="barra">
+              <div class="barra-piena" id="barra-sedute"></div>
+            </div>
+            <button class="pulsante" id="pulsante-seduta">Segna seduta completata</button>
+          </article>
+
+          <article class="card">
+            <h2>Alimentazione</h2>
+            <p id="testo-calorie">0 su 2400 kcal oggi</p>
+            <div class="barra">
+              <div class="barra-piena" id="barra-calorie"></div>
+            </div>
+            <a href="alimentazione.html" class="pulsante">Aggiungi un pasto</a>
+          </article>
+        </section>
+
+        <!-- riepilogo di scheda e pasti -->
+        <section class="contenitore-card">
+          <article class="card">
+            <h2>La tua scheda</h2>
+            <!-- poi JS riempie questa lista -->
+            <ul id="lista-scheda"></ul>
+          </article>
+
+          <article class="card">
+            <h2>Pasti di oggi</h2>
+            <ul id="lista-pasti"></ul>
+          </article>
+        </section>
+
+        <footer class="testo-secondario">2026 Evolve, progetto d'esame</footer>
+      </main>
+    </div>
+  </body>
+</html>

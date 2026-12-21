@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Evolve, cerca esercizi e crea la tua scheda" />
+    <meta name="author" content="Lorenzo" />
+    <title>Allenamento - Evolve</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <aside class="barra-laterale">
+        <p class="logo">Evolve</p>
+        <nav class="menu">
+          <a href="index.html">Dashboard</a>
+          <a href="allenamento.html" class="attivo">Allenamento</a>
+          <a href="alimentazione.html">Alimentazione</a>
+          <a href="profilo.html">Profilo</a>
+        </nav>
+        <button class="pulsante-esci" id="pulsante-esci">Esci</button>
+      </aside>
+
+      <main class="contenuto">
+        <header>
+          <h1>Allenamento</h1>
+          <p class="testo-secondario">Cerca un esercizio e aggiungilo alla tua scheda</p>
+        </header>
+
+        <div class="contenitore-card">
+          <!-- ricerca degli esercizi -->
+          <section class="card">
+            <h2>Cerca esercizi</h2>
+
+            <form id="form-ricerca">
+              <div class="campo">
+                <label for="ricerca">Nome esercizio</label>
+                <input type="text" id="ricerca" placeholder="es. squat" />
+                <p class="errore" id="errore-ricerca"></p>
+              </div>
+              <button type="submit" class="pulsante">Cerca</button>
+            </form>
+
+            <!-- qui scrivo caricamento, errore o numero di risultati -->
+            <p class="testo-secondario" id="stato-ricerca"></p>
+
+            <!-- poi JavaScript inserisce qui i risultati -->
+            <ul id="risultati"></ul>
+          </section>
+
+          <!-- la scheda dell'utente -->
+          <section class="card">
+            <h2>La mia scheda</h2>
+            <p class="testo-secondario" id="scheda-vuota">La scheda è vuota</p>
+            <ul id="lista-scheda"></ul>
+          </section>
+        </div>
+
+        <footer class="testo-secondario">2026 Evolve, progetto d'esame</footer>
+      </main>
+    </div>
+  </body>
+</html>

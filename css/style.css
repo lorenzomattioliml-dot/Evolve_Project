@@ -112,6 +112,9 @@ h2 {
   border: 1px solid #a8dadc;
   border-radius: 12px;
   padding: 25px;
+  display: flex; /* metto in colonna gli elementi dentro la card */
+  flex-direction: column;
+  gap: 15px;
 }
 
 /* Pulsanti */
@@ -122,6 +125,7 @@ h2 {
   border-radius: 8px;
   background-color: #457b9d;
   color: white;
+  text-align: center;
   cursor: pointer;
   transition: background-color 0.3s; /* il colore cambia piano piano */
 }
