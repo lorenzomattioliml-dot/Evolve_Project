@@ -1,0 +1,25 @@
+/* Reset: tolgo i margini e i padding che il browser mette da solo */
+
+* {
+  box-sizing: border-box; /* il padding e il bordo sono compresi nella larghezza */
+  margin: 0;
+  padding: 0;
+}
+
+/* tolgo i pallini dalle liste */
+ul {
+  list-style: none;
+}
+
+/* i link prendono il colore del testo e non sono sottolineati */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* input e pulsanti usano lo stesso font della pagina */
+button,
+input,
+select {
+  font: inherit;
+}

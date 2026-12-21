@@ -1,0 +1,265 @@
+/*
+Palette cromatica:
+
+#1D3557 testo, barra laterale
+#457B9D pulsanti, link, barre
+#A8DADC bordi, messaggi
+#F1FAEE sfondo pagina
+#E63946 errori, elimina
+#C42634 testo degli errori
+*/
+
+/* Stile generale della pagina */
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f1faee;
+  color: #1d3557;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.testo-secondario {
+  color: #457b9d;
+  font-size: 14px;
+}
+
+/* questa classe la aggiungo con JavaScript per nascondere un elemento */
+.nascosto {
+  display: none;
+}
+
+/* Struttura delle pagine: barra laterale a sinistra e contenuto a destra */
+
+.pagina {
+  display: flex;
+  min-height: 100vh;
+}
+
+.barra-laterale {
+  width: 220px;
+  background-color: #1d3557;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.logo {
+  color: #f1faee;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu a {
+  color: #f1faee;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.menu a:hover {
+  background-color: #457b9d;
+}
+
+/* il link della pagina in cui mi trovo */
+.menu a.attivo {
+  background-color: #457b9d;
+  font-weight: bold;
+}
+
+.pulsante-esci {
+  margin-top: auto; /* porta il pulsante in fondo alla barra */
+  background-color: transparent;
+  border: 1px solid #a8dadc;
+  color: #a8dadc;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.contenuto {
+  flex: 1; /* prende tutto lo spazio che resta */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Card */
+
+.contenitore-card {
+  display: flex;
+  flex-wrap: wrap; /* se non c'è spazio le card vanno a capo */
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.card {
+  flex: 1 1 280px;
+  background-color: white;
+  border: 1px solid #a8dadc;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+/* Pulsanti */
+
+.pulsante {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #457b9d;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s; /* il colore cambia piano piano */
+}
+
+.pulsante:hover {
+  background-color: #1d3557;
+}
+
+.pulsante-elimina {
+  background-color: transparent;
+  border: none;
+  color: #c42634;
+  cursor: pointer;
+}
+
+/* Form */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.campo input,
+.campo select {
+  padding: 10px;
+  border: 1px solid #a8dadc;
+  border-radius: 8px;
+}
+
+/* bordo rosso quando il campo è sbagliato, la classe la aggiunge JavaScript */
+.campo input.sbagliato {
+  border-color: #c42634;
+}
+
+.errore {
+  color: #c42634;
+  font-size: 13px;
+}
+
+/* Messaggio di conferma */
+
+.messaggio {
+  padding: 10px 15px;
+  border-radius: 8px;
+  background-color: #a8dadc;
+  animation: comparsa 0.5s; /* animazione quando appare */
+}
+
+@keyframes comparsa {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Barra di avanzamento */
+
+.barra {
+  height: 10px;
+  border: 1px solid #a8dadc;
+  border-radius: 10px;
+}
+
+.barra-piena {
+  height: 100%;
+  width: 0;
+  background-color: #457b9d;
+  border-radius: 10px;
+}
+
+/* Righe delle liste */
+
+.riga {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #f1faee;
+}
+
+/* Pagina di login */
+
+.pagina-login {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  text-align: center;
+}
+
+.logo-login {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.card-login {
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+}
+
+/* Schermi piccoli: sotto i 900px la barra laterale va in alto */
+
+@media (max-width: 900px) {
+  .pagina {
+    flex-direction: column;
+  }
+
+  .barra-laterale {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .pulsante-esci {
+    margin-top: 0;
+  }
+
+  .contenuto {
+    padding: 20px;
+  }
+}
