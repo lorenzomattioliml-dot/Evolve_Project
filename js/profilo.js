@@ -85,14 +85,3 @@ pulsanteCancella.addEventListener("click", function () {
     messaggioProfilo.classList.remove("nascosto");
   }
 });
-
-// Stesse funzioni del login per mostrare e togliere gli errori
-function mostraErrore(campo, testo) {
-  document.getElementById("errore-" + campo).textContent = testo;
-  document.getElementById(campo).classList.add("sbagliato");
-}
-
-function togliErrore(campo) {
-  document.getElementById("errore-" + campo).textContent = "";
-  document.getElementById(campo).classList.remove("sbagliato");
-}
