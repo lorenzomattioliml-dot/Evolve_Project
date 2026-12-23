@@ -33,6 +33,18 @@ pulsanteSeduta.addEventListener("click", function () {
   messaggio.classList.remove("nascosto");
 });
 
+// Pulsante per azzerare le sedute quando inizia una nuova settimana
+let pulsanteAzzera = document.getElementById("pulsante-azzera");
+
+pulsanteAzzera.addEventListener("click", function () {
+  sedute = 0;
+  localStorage.setItem("sedute", sedute);
+  mostraSedute();
+
+  messaggio.textContent = "Sedute azzerate, buona settimana";
+  messaggio.classList.remove("nascosto");
+});
+
 // Calorie di oggi
 
 // leggo i pasti salvati, se non ce ne sono parto da una lista vuota

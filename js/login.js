@@ -1,4 +1,9 @@
-//controllo i campi e salvo l'utente nel browser
+// Login finto: controllo i campi e salvo l'utente nel browser
+// se ha già fatto il login lo mando subito alla dashboard
+if (localStorage.getItem("utente") !== null) {
+  window.location.href = "index.html";
+}
+
 let formLogin = document.getElementById("form-login");
 
 formLogin.addEventListener("submit", function (evento) {

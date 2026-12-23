@@ -157,6 +157,7 @@ form {
 
 .campo input,
 .campo select {
+  width: 100%; /* il campo è largo quanto la card, così non esce dallo schermo */
   padding: 10px;
   border: 1px solid #a8dadc;
   border-radius: 8px;
@@ -234,6 +235,7 @@ form {
 }
 
 .card-login {
+  flex: none; /* qui la card non deve allungarsi in altezza */
   width: 100%;
   max-width: 400px;
   text-align: left;

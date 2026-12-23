@@ -3,6 +3,18 @@
 let utente = JSON.parse(localStorage.getItem("utente"));
 if (utente === null) {
   window.location.href = "login.html";
+
+  // il cambio pagina non è immediato, quindi metto un utente vuoto
+  utente = { nome: "", email: "", obiettivoCalorie: 2400, obiettivoSedute: 4 };
+}
+
+// Ogni giorno i pasti ripartono da zero
+let oggi = new Date().toLocaleDateString();
+
+// se il giorno salvato è diverso da oggi vuol dire che è un nuovo giorno
+if (localStorage.getItem("giorno") !== oggi) {
+  localStorage.removeItem("pasti");
+  localStorage.setItem("giorno", oggi);
 }
 
 // Pulsante Esci
