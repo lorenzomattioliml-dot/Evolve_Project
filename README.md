@@ -1,73 +1,76 @@
 # Evolve
 
-Evolve è una web app per gestire in un unico posto il proprio allenamento e la propria alimentazione.
-È il progetto finale del corso di Web Development ed è scritta solo con HTML, CSS e JavaScript, senza librerie.
+Evolve is my final project for the Web Development course.
+It's a web app where you can keep track of your workouts and of what you eat during the day.
 
-Il sito è una simulazione: il login è finto e i dati restano salvati solo nel browser di chi lo usa.
+I built it only with HTML, CSS and JavaScript, without using any library or framework.
+The login is fake and the data is saved only in the browser with localStorage, so nothing is sent anywhere.
 
+## How to open it
 
-## Come avviare il progetto
+- Download the project folder
+- Open `login.html` in the browser (I used Live Server in VS Code)
+- Log in with any name, an email and a password of at least 6 characters
 
-1. Scaricare e scompattare la cartella del progetto.
-2. Aprire il file `login.html` con il browser, oppure con l'estensione Live Server di VS Code.
-3. Fare il login con un nome, un'email valida e una password di almeno 6 caratteri.
+You need an internet connection because the Poppins font comes from Google Fonts and the exercises are downloaded from an API.
 
-Serve la connessione a internet per il font Poppins e per la ricerca degli esercizi.
+## Pages
 
+**Login** (`login.html`)
+You enter your name, email and password. If a field is wrong a red message appears under it.
+If you are already logged in you get sent straight to the dashboard.
 
-## Pagine
+**Dashboard** (`index.html`)
+It shows a summary of the day: how many workouts you did this week, today's calories, your workout plan and your meals.
+With one button you mark a workout as done and with another one you reset the workouts when a new week starts.
 
-| Pagina | File | Cosa si può fare |
-|---|---|---|
-| Login | `login.html` | Accedere con un login simulato, con controllo dei campi |
-| Dashboard | `index.html` | Vedere il riepilogo del giorno, segnare una seduta di allenamento completata, azzerare le sedute a inizio settimana |
-| Allenamento | `allenamento.html` | Cercare esercizi da una API esterna e aggiungerli o toglierli dalla propria scheda |
-| Alimentazione | `alimentazione.html` | Aggiungere ed eliminare i pasti del giorno, filtrarli per momento della giornata, vedere il totale delle calorie |
-| Profilo | `profilo.html` | Modificare nome, email e obiettivi, cancellare i dati salvati |
+**Workout** (`allenamento.html`)
+You can search for exercises and add them to your plan. The exercises come from the free wger API (https://wger.de).
+The exercise names are in english, so you have to search for words like "squat" or "bench press".
 
+**Nutrition** (`alimentazione.html`)
+You add a meal with it's name, the calories and the time of the day (breakfast, lunch, dinner or snack).
+Meals can be deleted and filtered, and at the top you can see the total calories with a progress bar.
+Every new day the meals start again from zero.
 
-## Funzionalità
+**Profile** (`profilo.html`)
+You can change your name, email, daily calorie goal and number of workouts per week. There is also a button to delete all the saved data.
 
-- **Login simulato**: se l'utente non ha fatto l'accesso viene rimandato alla pagina di login, se lo ha già fatto viene portato alla dashboard. Il pulsante Esci lo disconnette.
-- **Form con validazione**: login, nuovo pasto e profilo controllano i dati con JavaScript e mostrano un messaggio di errore sotto il campo sbagliato. I dati inviati vengono stampati nella console.
-- **Dati esterni**: la pagina Allenamento usa la Fetch API con async e await per scaricare gli esercizi dalla API gratuita [wger](https://wger.de). Durante il caricamento compare un messaggio e, se la richiesta non va a buon fine, viene mostrato un errore.
-- **DOM dinamico**: liste, totali e barre di avanzamento vengono creati e aggiornati da JavaScript.
-- **Salvataggio dei dati**: utente, pasti, scheda e sedute sono salvati con localStorage. I pasti ripartono da zero ogni nuovo giorno.
-- **Messaggi per l'utente**: conferme dopo il salvataggio e messaggi di errore nei form.
-- **Responsive**: layout con Flexbox. Sotto i 900px di larghezza la barra laterale si sposta in alto.
-- **Extra**: animazione CSS sui messaggi, transizione sui pulsanti e meta tag per i motori di ricerca.
+## What I used
 
+- Semantic HTML (header, nav, main, section, article, footer)
+- CSS with Flexbox for the layout and a media query under 900px, where the sidebar moves to the top
+- JavaScript to create and change the page elements with the DOM and events
+- Form validation made with JavaScript, the submitted informations are printed in the console
+- Fetch with async and await to download the exercises, with a loading message and an error message if something goes wrong
+- localStorage to save the user, meals, workout plan and workouts
+- A CSS animation for the confirmation messages and meta tags for search engines
 
-## Struttura delle cartelle
+## Folders
 
 ```
 evolve/
-├── index.html
-├── login.html
-├── allenamento.html
-├── alimentazione.html
-├── profilo.html
-├── favicon.svg
-├── README.md
-├── css/
-│   ├── reset.css
-│   └── style.css
-└── js/
-    ├── auth.js          controllo del login, pulsante Esci, funzioni per gli errori
-    ├── login.js
-    ├── dashboard.js
-    ├── allenamento.js
-    ├── alimentazione.js
-    └── profilo.js
+  index.html
+  login.html
+  allenamento.html
+  alimentazione.html
+  profilo.html
+  favicon.svg
+  README.md
+  css/
+    reset.css
+    style.css
+  js/
+    auth.js
+    login.js
+    dashboard.js
+    allenamento.js
+    alimentazione.js
+    profilo.js
 ```
 
+The file `auth.js` is linked to every page except the login: it checks if the user is logged in, makes the Logout button work and contains the functions that show the errors in the forms.
 
-## Note
+The website itself is in italian, the file names are in italian too.
 
-- Gli esercizi della API sono in inglese, quindi la ricerca funziona con parole come squat, bench press o curl.
-- La password non viene salvata, perché il login è solo una simulazione.
-
-
-## Autore
-
-Lorenzo Mattioli, Business Technology Management, Epicode Institute of Technology
+Lorenzo Mattioli
