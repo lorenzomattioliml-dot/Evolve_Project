@@ -267,3 +267,9 @@ form {
     padding: 20px;
   }
 }
+
+/* pulsante disattivato, per esempio quando l'esercizio è già nella scheda */
+.pulsante:disabled {
+  background-color: #a8dadc;
+  cursor: default;
+}
